@@ -6,6 +6,17 @@ tag, such as `github:Levuche/kit#v0.1.0`; how to release is in
 
 ## Unreleased
 
+- One scale for levuche.com and the app (look A): five text sizes
+  (`text-display`, `text-title`, `text-lead`, `text-body`, `text-small`),
+  spacing in steps of 8, corners of 12 and 16 px. The older names (`text-h1`
+  to `text-h4`, `text-ui`, `text-caption`, `text-price`) stay as aliases, so
+  nothing breaks, but pages that used them get the new sizes.
+- Controls are 44 px with a mouse and 48 px on touch (`min-h-control`), up
+  from 40 and 44.
+- Design tokens v1.2: `--lv-focus` (navy on light, amber on dark) for one
+  focus ring everywhere, 3 px with a 2 px offset, and `--lv-field-border`
+  for field edges that pass 3:1. shadcn's `--ring` and `--input` now use them.
+
 ## 0.2.0
 
 Shared sign-in, affiliate links, block tracking and forms for the website
