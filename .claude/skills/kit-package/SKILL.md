@@ -38,9 +38,13 @@ TypeScript source (`exports`: `.`, `./server`, `./theme.css`). Releasing:
   `{ ok }` or `{ error }` (`not_configured`, `invalid_fields`,
   `captcha_failed`, `rate_limited`, …). Rate-limit before calling.
 
-`@levuche/kit/theme.css`: tokens v1.1 `--lv-*` light and dark, shadcn
-names, Tailwind mappings, type scale, spacing, containers, radii, control
-sizes. Must not import Tailwind itself. Values in
+`@levuche/kit/theme.css`: tokens v1.2 `--lv-*` light and dark, shadcn
+names, Tailwind mappings, the one scale (look A: `text-display`, `-title`,
+`-lead`, `-body`, `-small`; older names are aliases), spacing in steps of 8,
+containers, radii 12 and 16, controls 44 px (48 on touch), and the focus
+ring (`--lv-focus`, 3 px, offset 2). Must not import Tailwind itself. A new
+text, spacing, radius or container preset also goes in `cn.ts`'s
+tailwind-merge lists, or `cn()` drops one of two classes. Values in
 `levuche-design-system`.
 
 ## Rules
