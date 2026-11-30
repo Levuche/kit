@@ -89,6 +89,12 @@ light and dark have the same tokens and every token is mapped.
 - README's consumer table goes stale; check the apps' `package.json`.
 - Avoid regexes like `/\/+$/` on untrusted strings (CodeQL); trim without
   regex.
+- `eslint` and `@eslint/js` move a major together: Dependabot opens them
+  as two PRs and the `@eslint/js` one fails `npm ci` until `eslint` is in.
+  `@eslint/js` 10's recommended set adds `no-useless-assignment`.
+- `typescript` can only go as high as `typescript-eslint`'s peer range
+  allows (`npm view typescript-eslint peerDependencies`); a Dependabot PR
+  past it fails `npm ci` with ERESOLVE.
 
 ## When you learn something
 
