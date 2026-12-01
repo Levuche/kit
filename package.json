@@ -1,6 +1,6 @@
 {
   "name": "@levuche/kit",
-  "version": "0.2.0",
+  "version": "0.3.1",
   "private": true,
   "description": "What the Levuche website, app and admin screens share: the product theme, components and helpers.",
   "license": "UNLICENSED",
@@ -52,12 +52,12 @@
     }
   },
   "devDependencies": {
-    "@eslint/js": "^9.39.5",
-    "@types/node": "^22.20.6",
-    "eslint": "^9.39.5",
+    "@eslint/js": "^10.0.1",
+    "@types/node": "^26.6.11",
+    "eslint": "^10.15.0",
     "globals": "^17.14.0",
     "prettier": "^3.8.1",
-    "typescript": "^5.9.3",
+    "typescript": "~6.0.3",
     "typescript-eslint": "^8.74.0",
     "vitest": "^5.1.1"
   }

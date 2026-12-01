@@ -97,7 +97,7 @@ export function refuseCrossSitePost(request: Request): Response | null {
   }
   const origin = request.headers.get('origin');
   if (origin === null) return null;
-  let sameHost = false;
+  let sameHost: boolean;
   try {
     sameHost =
       origin !== 'null' &&
