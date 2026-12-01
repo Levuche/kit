@@ -86,6 +86,10 @@ light and dark have the same tokens and every token is mapped.
 
 - Merging the release PR can delete `dev`; recreate it from `main`.
 - Never move or delete a pushed tag; ship a patch.
+- Don't make the tag from GitHub's "Draft a new release" form: it tags the
+  branch it shows (`dev` by default) before the version is bumped or `dev`
+  is merged into `main`, and the Release workflow then fails. `v0.3.0` was
+  made that way on 1 Dec 2026 and skipped; 0.3.1 is the release.
 - README's consumer table goes stale; check the apps' `package.json`.
 - Avoid regexes like `/\/+$/` on untrusted strings (CodeQL); trim without
   regex.
