@@ -32,10 +32,10 @@ Rules for every change:
 - An app only gets a change when it moves to a new tag on purpose, so every
   change that apps will see goes in CHANGELOG.md under **Unreleased**.
 
-| Who installs it                                       | Tag it's on |
-| ----------------------------------------------------- | ----------- |
-| [Levuche/website](https://github.com/Levuche/website) | `v0.2.0`    |
-| [Levuche/app](https://github.com/Levuche/app)         | `v0.1.0`    |
+| Who installs it                                       | Tag it's on                                            |
+| ----------------------------------------------------- | ------------------------------------------------------ |
+| [Levuche/website](https://github.com/Levuche/website) | `43d1ea1`, moving to `v0.3.1`                          |
+| [Levuche/app](https://github.com/Levuche/app)         | `v0.2.0` on main, `43d1ea1` on dev, moving to `v0.3.1` |
 
 ## What's in it
 
@@ -117,7 +117,7 @@ shadcn/ui set) move here next; see the open issues.
 Install a release by its tag, never a branch:
 
 ```sh
-npm install github:Levuche/kit#v0.2.0   # the newest tag; see CHANGELOG.md
+npm install github:Levuche/kit#v0.3.1   # the newest tag; see CHANGELOG.md
 ```
 
 The package ships TypeScript source, so let Next.js compile it:

@@ -6,6 +6,11 @@ tag, such as `github:Levuche/kit#v0.1.0`; how to release is in
 
 ## Unreleased
 
+## 0.3.1
+
+Look A for the website and the app. The `v0.3.0` tag was made from `dev`
+before the version was bumped, so it isn't a release: install `v0.3.1`.
+
 - One scale for levuche.com and the app (look A): five text sizes
   (`text-display`, `text-title`, `text-lead`, `text-body`, `text-small`),
   spacing in steps of 8, corners of 12 and 16 px. The older names (`text-h1`
