@@ -6,9 +6,11 @@ tag, such as `github:Levuche/kit#v0.1.0`; how to release is in
 
 ## Unreleased
 
-## 0.4.0
+## 0.4.1
 
-Fees for selling. Nothing is required of an app until it uses them.
+Fees for selling. Nothing is required of an app until it uses them. The
+`v0.4.0` tag was made from `main` before this release reached it, so it
+holds 0.3.1's code and isn't a release: install `v0.4.1`.
 
 - Fees for selling: `feeSplit(amountMinor, currency, rule, stripeEstimate)`
   splits a sale into what the buyer pays, Levuche's fee, Stripe's card fee
