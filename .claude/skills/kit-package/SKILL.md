@@ -1,6 +1,6 @@
 ---
 name: kit-package
-description: @levuche/kit - what each export does (brand, buildbaseConfig, cn and presets, formatPrice, referral, tracking, theme.css; server: requireEnv, shared session cookie helpers, forwardForm), its rules (no secrets, no Buildbase SDK dependency, CHANGELOG line per change), tests, and how to release a version and bump the apps. Use before changing kit, adding a helper both apps need, or releasing kit.
+description: @levuche/kit - what each export does (brand, buildbaseConfig, cn and presets, formatPrice, feeSplit and feeRuleFor, referral, tracking, theme.css; server: requireEnv, shared session cookie helpers, forwardForm), its rules (no secrets, no Buildbase SDK dependency, CHANGELOG line per change), tests, and how to release a version and bump the apps. Use before changing kit, adding a helper both apps need, or releasing kit.
 ---
 
 # @levuche/kit
@@ -21,6 +21,16 @@ TypeScript source (`exports`: `.`, `./server`, `./theme.css`). Releasing:
 - `cn()`: clsx + tailwind-merge that knows kit and ui presets. Add any new
   preset utility here or classes collide.
 - `formatPrice(minor, currency)` ("$9", "$12.50"), `formatPercent`.
+- Fees (`src/fees.ts`, selling D2 and D5 in `levuche-selling`):
+  `feeSplit(amountMinor, currency, rule, stripeEstimate)` gives `buyerPays`,
+  `fee`, `stripeFee`, `creatorGets` and `free`, all integer minor units,
+  never negative, always adding up. `feeRuleFor(typeKey, { default, types })`
+  picks a type's rule (one rule today). `FEE_SPLIT_LABELS` holds the four
+  line words, `feeShare(rule)` the percentage for `formatPercent`, `NO_FEE`
+  Buildbase's "no fee". A `FeeRule` is `percentBps` (whole basis points),
+  `fixedMinor`, `minimumMinor`, the `currency` of those two and `rounding`
+  (`half-up` by default). The app maps Buildbase's rule onto it; ui's
+  `<SaleSplit>` only draws the result.
 - Referral: `REFERRAL_PARAM='ref'`, `withReferral`, `forwardReferral`,
   `isReferralCode`.
 - Tracking: `sendBlockAction(action, sinks)` → goal `block_<action>`, plus
@@ -54,14 +64,19 @@ tailwind-merge lists, or `cn()` drops one of two classes. Values in
 - No Buildbase SDK dependency: apps pass SDK functions in.
 - Every change an app can see gets a CHANGELOG line under `## Unreleased`.
 - Theme changes come from `Levuche/design` tokens first (`design-tokens`).
+- No fee or price number in `src/fees.ts`: every number comes from the rule
+  passed in. `fees.test.ts` fails on any number literal there but 0, 1, 2
+  and 10 000 (basis points per whole).
 - Team PRs only.
 
 ## Commands and tests
 
 `npm run check` = lint, Prettier, typecheck, `vitest run`. One test file per
-helper in `test/`; `package.test.ts` checks every export path exists and the
-CHANGELOG has a section for the package version; `theme.test.ts` checks
-light and dark have the same tokens and every token is mapped.
+helper in `test/`; `fees.test.ts` checks `feeSplit` against the golden
+fixture in `test/fee-split.fixture.ts`; `package.test.ts` checks every
+export path exists and the CHANGELOG has a section for the package version;
+`theme.test.ts` checks light and dark have the same tokens and every token
+is mapped.
 
 ## Releasing
 
@@ -99,6 +114,14 @@ light and dark have the same tokens and every token is mapped.
 - `typescript` can only go as high as `typescript-eslint`'s peer range
   allows (`npm view typescript-eslint peerDependencies`); a Dependabot PR
   past it fails `npm ci` with ERESOLVE.
+- The fee golden fixture holds **placeholder** values until the owner reads
+  the real ones from Buildbase's Money preview (dev console, $5 to $500;
+  the $1 row by hand). Replace the rule, estimate and rows together and drop
+  the PLACEHOLDER note. Buildbase's docs don't say how the preview rounds:
+  set `rounding` on the rule to whatever reproduces it to the cent.
+- A rule's fixed part and minimum are in one currency. `feeSplit` refuses a
+  sale in another currency rather than treat 30 cents as 30 yen; a
+  percentage-only rule works in any currency.
 
 ## When you learn something
 
