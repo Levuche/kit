@@ -4,8 +4,8 @@
  * cent.
  *
  * PLACEHOLDER VALUES. The fee rule, Stripe's estimate and every row below are
- * stand-ins worked out from the plan's proposal, not the owner's decision
- * and not read from Buildbase. They only check the arithmetic and rounding.
+ * made-up stand-ins, deliberately not any proposed fee, not the owner's
+ * decision and not read from Buildbase. They only check the arithmetic and rounding.
  *
  * TODO(owner): replace the rule, the estimate and the rows with the real
  * values from the Money preview in the Buildbase dev console (owner present),
@@ -17,7 +17,7 @@ import type { FeeRule, StripeFeeEstimate } from '../src';
 
 /** PLACEHOLDER: not the owner's fee. */
 export const PLACEHOLDER_RULE: FeeRule = {
-  percentBps: 500,
+  percentBps: 400,
   fixedMinor: 0,
   minimumMinor: 0,
   rounding: 'half-up',
@@ -35,10 +35,10 @@ export const PLACEHOLDER_STRIPE: StripeFeeEstimate = {
 export const PLACEHOLDER_ROWS: ReadonlyArray<
   readonly [number, number, number, number]
 > = [
-  [100, 5, 33, 62],
-  [500, 25, 45, 430],
-  [1000, 50, 59, 891],
-  [5000, 250, 175, 4575],
-  [10000, 500, 320, 9180],
-  [50000, 2500, 1480, 46020],
+  [100, 4, 33, 63],
+  [500, 20, 45, 435],
+  [1000, 40, 59, 901],
+  [5000, 200, 175, 4625],
+  [10000, 400, 320, 9280],
+  [50000, 2000, 1480, 46520],
 ];
