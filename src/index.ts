@@ -15,6 +15,19 @@ export {
   type BuildbaseInput,
 } from './buildbase';
 export { cn } from './cn';
+export {
+  FEE_SPLIT_LABELS,
+  feeRuleFor,
+  feeShare,
+  feeSplit,
+  NO_FEE,
+  type FeeRounding,
+  type FeeRule,
+  type FeeRules,
+  type FeeSplit,
+  type FeeSplitLine,
+  type StripeFeeEstimate,
+} from './fees';
 export { formatPercent, formatPrice } from './format';
 export {
   forwardReferral,

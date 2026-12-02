@@ -45,8 +45,9 @@ Rules for every change:
   `rounded-card`, `min-h-control` and the rest).
 - **`@levuche/kit`**: `cn()`, `formatPrice()`, `formatPercent()`, `brand`, and
   `buildbaseConfig()` for checked public Buildbase settings. Runs anywhere.
-  Also the affiliate-link helpers (`withReferral()`, `forwardReferral()`) and
-  `sendBlockAction()` for block tracking.
+  Also the affiliate-link helpers (`withReferral()`, `forwardReferral()`),
+  `sendBlockAction()` for block tracking, and `feeSplit()` and `feeRuleFor()`
+  for what a sale splits into (below).
 - **`@levuche/kit/server`**: `readEnv()`, `requireEnv()` and `assertServer()`;
   the shared session cookie (`sessionCookieName()`, `sessionCookieOptions()`);
   and `forwardForm()`, which sends a form to Buildbase Forms. Server code only.
@@ -109,6 +110,35 @@ Affiliate links: keep the referral with the SDK's `captureReferral()` under
 Levuche site with `withReferral(href, code)`. Buildbase keeps a referral for
 one site only, so the code has to travel in the link.
 
+## Fees on a sale
+
+Every screen that shows what a sale costs (levuche.com/fees, Start selling,
+the sale card, the publish summary) uses `feeSplit()`, so the numbers agree.
+Kit holds no fee number: the app reads Buildbase's fee rule at run time and
+passes it in, with an estimate of Stripe's card fee.
+
+```ts
+import {
+  FEE_SPLIT_LABELS,
+  feeRuleFor,
+  feeSplit,
+  formatPrice,
+} from '@levuche/kit';
+
+const rule = feeRuleFor('downloads', { default: ruleFromBuildbase });
+const split = feeSplit(1000, 'usd', rule, stripeEstimate);
+// { currency, free, buyerPays, fee, stripeFee, creatorGets }, in cents
+formatPrice(split.creatorGets, split.currency); // shown after "You get about"
+```
+
+A rule is `{ percentBps, fixedMinor, minimumMinor, currency, rounding }`:
+the percentage in whole basis points (1% is 100), the fixed part and minimum
+in minor units of `currency`, and how the percentage part rounds
+(`half-up` unless the rule says otherwise). Amounts are integers in minor
+units, so a $10 sale is `1000` and ¥1000 is `1000`. A free claim (`0`)
+comes back with `free: true` and every line 0. No line is ever negative, and
+`fee + stripeFee + creatorGets` is always `buyerPays`.
+
 Shared components (buttons, fields, cards and the rest of the website's
 shadcn/ui set) move here next; see the open issues.
 
@@ -117,7 +147,7 @@ shadcn/ui set) move here next; see the open issues.
 Install a release by its tag, never a branch:
 
 ```sh
-npm install github:Levuche/kit#v0.3.1   # the newest tag; see CHANGELOG.md
+npm install github:Levuche/kit#v0.4.0   # the newest tag; see CHANGELOG.md
 ```
 
 The package ships TypeScript source, so let Next.js compile it:

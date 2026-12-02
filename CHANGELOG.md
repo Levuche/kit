@@ -6,6 +6,19 @@ tag, such as `github:Levuche/kit#v0.1.0`; how to release is in
 
 ## Unreleased
 
+## 0.4.0
+
+Fees for selling. Nothing is required of an app until it uses them.
+
+- Fees for selling: `feeSplit(amountMinor, currency, rule, stripeEstimate)`
+  splits a sale into what the buyer pays, Levuche's fee, Stripe's card fee
+  (about) and what the creator gets (about), in integer minor units, never
+  negative; a free claim (0) takes no fee and is marked `free`.
+  `feeRuleFor(typeKey, rules)` picks the rule for a selling type,
+  `FEE_SPLIT_LABELS` has the words for the four lines, `feeShare()` gives a
+  rule's percentage for `formatPercent()`, and `NO_FEE` is a rule that takes
+  no fee. Kit holds no fee number: the app passes Buildbase's rule in.
+
 ## 0.3.1
 
 Look A for the website and the app. The `v0.3.0` tag was made from `dev`
