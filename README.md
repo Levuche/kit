@@ -147,7 +147,7 @@ shadcn/ui set) move here next; see the open issues.
 Install a release by its tag, never a branch:
 
 ```sh
-npm install github:Levuche/kit#v0.3.1   # the newest tag; see CHANGELOG.md
+npm install github:Levuche/kit#v0.4.0   # the newest tag; see CHANGELOG.md
 ```
 
 The package ships TypeScript source, so let Next.js compile it:
