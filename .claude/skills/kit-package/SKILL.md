@@ -109,7 +109,7 @@ is mapped.
   commit on `main`: `v0.4.0` was pushed on 2 Dec 2026 while that PR (#24)
   was still open, so it sits on 0.3.1's code; it was left alone and 0.4.1
   is the release. Check with `git ls-remote origin refs/tags/vx.y.z
-  refs/heads/main` and `git show vx.y.z:package.json`.
+refs/heads/main` and `git show vx.y.z:package.json`.
 - README's consumer table goes stale; check the apps' `package.json`.
 - Avoid regexes like `/\/+$/` on untrusted strings (CodeQL); trim without
   regex.
