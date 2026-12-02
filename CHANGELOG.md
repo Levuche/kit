@@ -6,6 +6,10 @@ tag, such as `github:Levuche/kit#v0.1.0`; how to release is in
 
 ## Unreleased
 
+## 0.4.0
+
+Fees for selling. Nothing is required of an app until it uses them.
+
 - Fees for selling: `feeSplit(amountMinor, currency, rule, stripeEstimate)`
   splits a sale into what the buyer pays, Levuche's fee, Stripe's card fee
   (about) and what the creator gets (about), in integer minor units, never
