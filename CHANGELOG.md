@@ -6,6 +6,11 @@ tag, such as `github:Levuche/kit#v0.1.0`; how to release is in
 
 ## Unreleased
 
+## 0.4.2
+
+Stricter form checks. Nothing is required of an app: a form post the page
+itself sends is unchanged.
+
 - `forwardForm` refuses a field longer than its `max` with
   `invalid_fields` instead of cutting it, so a post that skips the page's
   own limits never loses its end unseen.
