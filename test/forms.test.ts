@@ -62,7 +62,7 @@ describe('forwardForm', () => {
   it('forwards the checked fields to the form', async () => {
     const fetch = buildbase({ success: true });
     const res = await forwardForm(
-      post({ ...GOOD, message: 'Hello there, long', extra: 'x', captcha: 'c' }),
+      post({ ...GOOD, message: ' Hello ', extra: 'x', captcha: 'c' }),
       options(fetch, 'nxhaiivt')
     );
     expect(res.status).toBe(200);
@@ -74,7 +74,7 @@ describe('forwardForm', () => {
     expect(JSON.parse(String(init.body))).toEqual({
       name: 'Maya',
       email: 'maya@example.com',
-      message: 'Hello ther',
+      message: 'Hello',
       _captcha: 'c',
     });
   });
@@ -103,6 +103,49 @@ describe('forwardForm', () => {
     expect(await email.json()).toEqual({ error: 'invalid_fields' });
     expect(fetch).not.toHaveBeenCalled();
   });
+
+  it('refuses a field longer than its limit instead of cutting it', async () => {
+    const fetch = buildbase({ success: true });
+    const long = await forwardForm(
+      post({ ...GOOD, message: 'x'.repeat(11) }),
+      options(fetch)
+    );
+    expect(long.status).toBe(400);
+    expect(await long.json()).toEqual({ error: 'invalid_fields' });
+    // Exactly the limit, after trimming, goes through.
+    const exact = await forwardForm(
+      post({ ...GOOD, message: ` ${'x'.repeat(10)} ` }),
+      options(fetch)
+    );
+    expect(exact.status).toBe(200);
+  });
+
+  it.each([
+    'a@b.c',
+    'a..b@x.com',
+    '.a@x.com',
+    'a.@x.com',
+    'a@x..com',
+    'a@-x.com',
+    'a@x.c0m',
+    'a b@x.com',
+    'a@b@x.com',
+    'a@localhost',
+  ])('refuses %s as an email address', async (email) => {
+    const fetch = buildbase({ success: true });
+    const res = await forwardForm(post({ ...GOOD, email }), options(fetch));
+    expect(await res.json()).toEqual({ error: 'invalid_fields' });
+    expect(fetch).not.toHaveBeenCalled();
+  });
+
+  it.each(['maya@example.com', 'maya.r+news@mail.example.co.uk', 'M@x-y.io'])(
+    'takes %s as an email address',
+    async (email) => {
+      const fetch = buildbase({ success: true });
+      const res = await forwardForm(post({ ...GOOD, email }), options(fetch));
+      expect(res.status).toBe(200);
+    }
+  );
 
   it('is not configured without a form or org', async () => {
     const fetch = buildbase({ success: true });
