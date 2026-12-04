@@ -9,8 +9,8 @@ import { buildbaseEnvironmentId } from '../buildbase';
  * 1. refuses a post another site could have sent (`refuseCrossSitePost`);
  * 2. drops a bot submission: a person never fills the hidden honeypot field
  *    (`company` by default), and the bot is told it worked;
- * 3. trims each field and cuts it to its limit, and refuses the post when a
- *    required field is empty or an email field isn't an address;
+ * 3. trims each field, and refuses the post when a field is longer than its
+ *    limit, a required field is empty or an email field isn't an address;
  * 4. passes on the answer to Buildbase's spam check when the form has it
  *    on (the browser sends it as `captcha`; it goes on as `_captcha`).
  *
@@ -57,7 +57,34 @@ export interface ForwardFormOptions {
   timeoutMs?: number;
 }
 
-const EMAIL = /^[^@\s]+@[^@\s]+\.[^@\s]+$/;
+/** One part of a domain: letters, digits and inner hyphens. */
+const DOMAIN_LABEL = /^[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?$/i;
+/** A domain's ending: two letters or more. */
+const TOP_LEVEL = /^[a-z]{2,63}$/i;
+
+/**
+ * Whether `value` reads as an email address: one `@`, a part before it with
+ * no spaces, no dot at either end and no two dots together, and a domain of
+ * at least two parts ending in two letters or more. `a@b.c`, `a..b@x.com`
+ * and `.a@x.com` are refused. Checked part by part, with no pattern that
+ * can backtrack on long input.
+ */
+export function isEmailAddress(value: string): boolean {
+  const at = value.indexOf('@');
+  if (at <= 0 || at !== value.lastIndexOf('@')) return false;
+  const local = value.slice(0, at);
+  const domain = value.slice(at + 1);
+  if (/\s/.test(local) || local.length > 64) return false;
+  if (local.startsWith('.') || local.endsWith('.') || local.includes('..')) {
+    return false;
+  }
+  const labels = domain.split('.');
+  if (labels.length < 2 || domain.length > 253) return false;
+  const last = labels[labels.length - 1] ?? '';
+  return (
+    labels.every((label) => DOMAIN_LABEL.test(label)) && TOP_LEVEL.test(last)
+  );
+}
 
 function answer(body: unknown, status = 200): Response {
   return new Response(JSON.stringify(body), {
@@ -78,6 +105,12 @@ function withoutTrailingSlashes(url: string): string {
 
 function text(value: unknown, max: number): string {
   return typeof value === 'string' ? value.trim().slice(0, max) : '';
+}
+
+/** A posted field, trimmed; null when it is longer than `max`. */
+function field(value: unknown, max: number): string | null {
+  const trimmed = typeof value === 'string' ? value.trim() : '';
+  return trimmed.length > max ? null : trimmed;
 }
 
 /**
@@ -131,12 +164,14 @@ export async function forwardForm(
   if (honeypot && text(posted[honeypot], 200)) return answer({ ok: true });
 
   const data: Record<string, string> = {};
-  for (const [name, field] of Object.entries(options.fields)) {
-    const value = text(posted[name], field.max);
-    if (field.required && !value) {
+  for (const [name, rule] of Object.entries(options.fields)) {
+    const value = field(posted[name], rule.max);
+    // Longer than its limit: refused, not cut, so nothing is lost unseen.
+    if (value === null) return answer({ error: 'invalid_fields' }, 400);
+    if (rule.required && !value) {
       return answer({ error: 'invalid_fields' }, 400);
     }
-    if (field.email && value && !EMAIL.test(value)) {
+    if (rule.email && value && !isEmailAddress(value)) {
       return answer({ error: 'invalid_fields' }, 400);
     }
     if (value) data[name] = value;
