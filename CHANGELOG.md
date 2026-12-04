@@ -6,6 +6,13 @@ tag, such as `github:Levuche/kit#v0.1.0`; how to release is in
 
 ## Unreleased
 
+- `forwardForm` refuses a field longer than its `max` with
+  `invalid_fields` instead of cutting it, so a post that skips the page's
+  own limits never loses its end unseen.
+- `forwardForm`'s email check is stricter: a domain of two parts or more
+  ending in two letters or more, and no dot at either end of the part before
+  the `@` or two dots together (`a@b.c` and `a..b@x.com` are refused).
+
 ## 0.4.1
 
 Fees for selling. Nothing is required of an app until it uses them. The
