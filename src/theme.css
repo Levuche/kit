@@ -1,6 +1,6 @@
 /*
  * @levuche/kit theme: Levuche product UI (levuche.com, app.levuche.com and
- * any admin screens). Design tokens v1.2 from Levuche/design
+ * any admin screens). Design tokens v2.0 from Levuche/design
  * (tokens/levuche-tokens.css), --lv-* only; creator sites use --site-* from
  * @levuche/ui instead.
  *
@@ -23,61 +23,105 @@
  */
 :root:not([data-lv]),
 [data-lv='light'] {
-  --lv-bg: #ffffff;
-  --lv-surface: #f6f7fd;
+  --lv-canvas: #f6f7fd;
+  --lv-surface: #ffffff;
   --lv-surface-2: #eef0fb;
-  --lv-card: #ffffff;
-  --lv-border: #dde0f3;
+  --lv-surface-3: #e3e5f8;
+  --lv-line: #e3e5f3;
+  --lv-line-strong: #7b7da3;
   --lv-text: #14154a;
   --lv-text-2: #3a3b5c;
   --lv-text-3: #5b5d7e;
   --lv-link: #24257a;
   --lv-brand: #24257a;
   --lv-on-brand: #ffffff;
-  --lv-brand-2: #33358f;
+  --lv-brand-soft: #e8e9fa;
+  --lv-on-brand-soft: #24257a;
+  --lv-primary: #24257a;
+  --lv-primary-hover: #33358f;
+  --lv-primary-active: #1b1c61;
+  --lv-on-primary: #ffffff;
   --lv-accent: #ffb627;
-  --lv-on-accent: #24257a;
+  --lv-accent-strong: #9e6400;
+  --lv-on-accent: #14154a;
   --lv-accent-soft: #fff4dc;
   --lv-on-accent-soft: #6b4a00;
-  --lv-primary: #24257a;
-  --lv-on-primary: #ffffff;
-  --lv-success-bg: #e3f5ea;
   --lv-success: #1c6b3a;
-  --lv-danger: #9b1c1c;
+  --lv-success-soft: #e3f5ea;
+  --lv-on-success-soft: #14532d;
+  --lv-danger: #b42318;
+  --lv-danger-hover: #912018;
+  --lv-on-danger: #ffffff;
+  --lv-danger-soft: #fdecec;
+  --lv-on-danger-soft: #8a1c14;
+  --lv-focus: #24257a;
+  --lv-overlay: rgba(13, 14, 38, 0.48);
+  --lv-skeleton: #e9ebf7;
+  --lv-skeleton-shine: #f4f5fc;
+  --lv-tooltip: #14154a;
+  --lv-on-tooltip: #ffffff;
+  --lv-tooltip-ok: #8fe0b0;
+  --lv-tooltip-err: #ff9b9b;
+  /* v1 names, until every screen has moved (success-bg is success-soft) */
+  --lv-bg: #ffffff;
+  --lv-card: #ffffff;
+  --lv-border: #dde0f3;
+  --lv-field-border: #7b7da3;
+  --lv-brand-2: #33358f;
+  --lv-success-bg: #e3f5ea;
   --lv-danger-border: #f3d3d3;
   --lv-shadow: 0 20px 50px rgba(20, 21, 74, 0.16);
-  --lv-canvas: #e9ebf7;
-  --lv-focus: #24257a;
-  --lv-field-border: #7b7da3;
   color-scheme: light;
 }
 [data-lv='dark'] {
-  --lv-bg: #0d0e26;
+  --lv-canvas: #0d0e26;
   --lv-surface: #14153a;
   --lv-surface-2: #1c1e4a;
-  --lv-card: #181a42;
-  --lv-border: #2c2e63;
+  --lv-surface-3: #25275a;
+  --lv-line: #2c2e63;
+  --lv-line-strong: #7072ae;
   --lv-text: #f1f2fc;
   --lv-text-2: #c9cbf2;
   --lv-text-3: #a3a6d6;
   --lv-link: #ffcb66;
   --lv-brand: #24257a;
   --lv-on-brand: #ffffff;
-  --lv-brand-2: #33358f;
+  --lv-brand-soft: #24265c;
+  --lv-on-brand-soft: #d6d8fa;
+  --lv-primary: #ffb627;
+  --lv-primary-hover: #ffc24d;
+  --lv-primary-active: #e8a21a;
+  --lv-on-primary: #14154a;
   --lv-accent: #ffb627;
+  --lv-accent-strong: #ffb627;
   --lv-on-accent: #14154a;
   --lv-accent-soft: #3a2c08;
   --lv-on-accent-soft: #ffd27a;
-  --lv-primary: #ffb627;
-  --lv-on-primary: #14154a;
-  --lv-success-bg: #0f3320;
   --lv-success: #8fe0b0;
+  --lv-success-soft: #0f3320;
+  --lv-on-success-soft: #a7ebc2;
   --lv-danger: #ff9b9b;
+  --lv-danger-hover: #ffb4b4;
+  --lv-on-danger: #14154a;
+  --lv-danger-soft: #3a1717;
+  --lv-on-danger-soft: #ffc2c2;
+  --lv-focus: #ffb627;
+  --lv-overlay: rgba(0, 0, 0, 0.6);
+  --lv-skeleton: #1f2150;
+  --lv-skeleton-shine: #2a2c62;
+  --lv-tooltip: #f1f2fc;
+  --lv-on-tooltip: #14154a;
+  --lv-tooltip-ok: #1c6b3a;
+  --lv-tooltip-err: #b42318;
+  /* v1 names, until every screen has moved (success-bg is success-soft) */
+  --lv-bg: #0d0e26;
+  --lv-card: #181a42;
+  --lv-border: #2c2e63;
+  --lv-field-border: #6a6ca8;
+  --lv-brand-2: #33358f;
+  --lv-success-bg: #0f3320;
   --lv-danger-border: #5a2626;
   --lv-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
-  --lv-canvas: #090a1c;
-  --lv-focus: #ffb627;
-  --lv-field-border: #6a6ca8;
   color-scheme: dark;
 }
 
@@ -100,7 +144,7 @@
   --primary-foreground: var(--lv-on-primary);
   --secondary: var(--lv-surface-2);
   --secondary-foreground: var(--lv-text);
-  --muted: var(--lv-surface);
+  --muted: var(--lv-canvas);
   --muted-foreground: var(--lv-text-3);
   --accent: var(--lv-surface-2);
   --accent-foreground: var(--lv-text);
@@ -132,31 +176,52 @@
   --color-input: var(--input);
   --color-ring: var(--ring);
   /* Levuche tokens */
-  --color-lv-bg: var(--lv-bg);
+  --color-lv-canvas: var(--lv-canvas);
   --color-lv-surface: var(--lv-surface);
   --color-lv-surface-2: var(--lv-surface-2);
-  --color-lv-card: var(--lv-card);
-  --color-lv-border: var(--lv-border);
+  --color-lv-surface-3: var(--lv-surface-3);
+  --color-lv-line: var(--lv-line);
+  --color-lv-line-strong: var(--lv-line-strong);
   --color-lv-text: var(--lv-text);
   --color-lv-text-2: var(--lv-text-2);
   --color-lv-text-3: var(--lv-text-3);
   --color-lv-link: var(--lv-link);
   --color-lv-brand: var(--lv-brand);
   --color-lv-on-brand: var(--lv-on-brand);
-  --color-lv-brand-2: var(--lv-brand-2);
+  --color-lv-brand-soft: var(--lv-brand-soft);
+  --color-lv-on-brand-soft: var(--lv-on-brand-soft);
+  --color-lv-primary: var(--lv-primary);
+  --color-lv-primary-hover: var(--lv-primary-hover);
+  --color-lv-primary-active: var(--lv-primary-active);
+  --color-lv-on-primary: var(--lv-on-primary);
   --color-lv-accent: var(--lv-accent);
+  --color-lv-accent-strong: var(--lv-accent-strong);
   --color-lv-on-accent: var(--lv-on-accent);
   --color-lv-accent-soft: var(--lv-accent-soft);
   --color-lv-on-accent-soft: var(--lv-on-accent-soft);
-  --color-lv-primary: var(--lv-primary);
-  --color-lv-on-primary: var(--lv-on-primary);
-  --color-lv-success-bg: var(--lv-success-bg);
   --color-lv-success: var(--lv-success);
+  --color-lv-success-soft: var(--lv-success-soft);
+  --color-lv-on-success-soft: var(--lv-on-success-soft);
   --color-lv-danger: var(--lv-danger);
-  --color-lv-danger-border: var(--lv-danger-border);
-  --color-lv-canvas: var(--lv-canvas);
+  --color-lv-danger-hover: var(--lv-danger-hover);
+  --color-lv-on-danger: var(--lv-on-danger);
+  --color-lv-danger-soft: var(--lv-danger-soft);
+  --color-lv-on-danger-soft: var(--lv-on-danger-soft);
   --color-lv-focus: var(--lv-focus);
+  --color-lv-overlay: var(--lv-overlay);
+  --color-lv-skeleton: var(--lv-skeleton);
+  --color-lv-skeleton-shine: var(--lv-skeleton-shine);
+  --color-lv-tooltip: var(--lv-tooltip);
+  --color-lv-on-tooltip: var(--lv-on-tooltip);
+  --color-lv-tooltip-ok: var(--lv-tooltip-ok);
+  --color-lv-tooltip-err: var(--lv-tooltip-err);
+  --color-lv-bg: var(--lv-bg);
+  --color-lv-card: var(--lv-card);
+  --color-lv-border: var(--lv-border);
   --color-lv-field-border: var(--lv-field-border);
+  --color-lv-brand-2: var(--lv-brand-2);
+  --color-lv-success-bg: var(--lv-success-bg);
+  --color-lv-danger-border: var(--lv-danger-border);
   --shadow-lv: var(--lv-shadow);
   /* About 68 characters a line, for legal text. */
   --container-measure: 68ch;

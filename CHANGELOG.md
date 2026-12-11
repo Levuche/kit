@@ -6,6 +6,23 @@ tag, such as `github:Levuche/kit#v0.1.0`; how to release is in
 
 ## Unreleased
 
+- Tokens v2.0, the app redesign's colours (`--lv-*`, light and dark, with
+  Tailwind names): new `surface-3`, `line`, `line-strong`, `brand-soft`,
+  `on-brand-soft`, `primary-hover`, `primary-active`, `accent-strong`,
+  `success-soft`, `on-success-soft`, `danger-hover`, `on-danger`,
+  `danger-soft`, `on-danger-soft`, `overlay`, `skeleton`, `skeleton-shine`,
+  `tooltip`, `on-tooltip`, `tooltip-ok` and `tooltip-err`.
+- Changes an app can see: `--lv-canvas` is now the page behind cards
+  (`#F6F7FD` / `#0D0E26`, v1's `surface` in light) and `--lv-surface` is
+  cards and panels (`#FFFFFF` light; dark unchanged), so `bg-lv-surface`
+  turns white in light: use `bg-lv-canvas` for the old look. Light
+  `--lv-danger` is `#B42318` (was `#9B1C1C`), light `--lv-on-accent` is
+  `#14154A` (was `#24257A`), and shadcn's `--muted` follows `--lv-canvas`
+  (dark `#0D0E26`, was `#14153A`).
+- The v1 names with no v2 twin (`bg`, `card`, `border`, `field-border`,
+  `brand-2`, `success-bg`, `danger-border`, `shadow`) keep their values
+  until every screen has moved.
+
 ## 0.4.2
 
 Stricter form checks. Nothing is required of an app: a form post the page
