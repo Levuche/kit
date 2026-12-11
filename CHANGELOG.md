@@ -6,6 +6,19 @@ tag, such as `github:Levuche/kit#v0.1.0`; how to release is in
 
 ## Unreleased
 
+- `@levuche/kit/app.css`, the app redesign's compact scale, for the app only
+  (import it after `theme.css`): Inter text presets `text-app-display`,
+  `-title` (both Sora), `-heading`, `-metric`, `-body` (14 px, 15 on touch),
+  `-body-strong`, `-label` and `-small` (12 px, the smallest); controls
+  `h-app-control` 32 px, `-xs` 24, `-sm` 28 and `-lg` 40, every one 44 px on
+  touch; corners `rounded-app-xs` (4) to `-xl` (16); `shadow-app-xs`, `-md`
+  and `-lg`, light and dark; `w-app-sidebar` (232), `w-app-rail` (56),
+  `h-app-topbar` (52), `w-app-panel` (320), `max-w-app-content` (1200) and
+  `max-w-app-form` (560); `ease-app-out`, `-in-out` and `-drawer`, with
+  `--lv-duration-fast`, `-base` and `-slow` (120, 180, 240 ms) and
+  `--lv-z-*` layers. Nothing in `theme.css` changes, so levuche.com and
+  creator blocks look the same; `cn()` knows the new names.
+
 - Tokens v2.0, the app redesign's colours (`--lv-*`, light and dark, with
   Tailwind names): new `surface-3`, `line`, `line-strong`, `brand-soft`,
   `on-brand-soft`, `primary-hover`, `primary-active`, `accent-strong`,
