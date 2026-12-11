@@ -39,7 +39,7 @@ Rules for every change:
 
 ## What's in it
 
-- **`@levuche/kit/theme.css`**: design tokens v1.2 for light and dark
+- **`@levuche/kit/theme.css`**: design tokens v2.0 for light and dark
   (`data-lv="light"` or `"dark"` on `<html>`), mapped to shadcn/ui's names and
   to Tailwind, plus the size presets (`text-title`, `py-section`, `max-w-layout`,
   `rounded-card`, `min-h-control` and the rest).
