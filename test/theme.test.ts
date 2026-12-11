@@ -126,3 +126,34 @@ describe('theme.css', () => {
     expect(css).not.toMatch(/^@import\s+['"]tailwindcss['"]/m);
   });
 });
+
+const app = readFileSync(new URL('../src/app.css', import.meta.url), 'utf8');
+
+describe('app.css', () => {
+  it('only adds app- names, so levuche.com and creator blocks keep theirs', () => {
+    const names = [
+      ...app.matchAll(
+        /^\s*--(text|spacing|container|radius|shadow|ease|font)-([a-z0-9-]+):/gm
+      ),
+    ].map((m) => `${m[1]}-${m[2]}`);
+    expect(names.length).toBeGreaterThan(20);
+    for (const name of names) expect(name).toMatch(/^[a-z]+-app(-|$)/);
+  });
+
+  it('never changes the shared control sizes or fonts', () => {
+    expect(app).not.toMatch(/--levuche-control(-md|-lg)?:/);
+    expect(app).not.toMatch(/--font-sans:/);
+  });
+
+  it('keeps every control at 44 px on touch', () => {
+    const touch = app.slice(app.indexOf('@media (pointer: coarse)'));
+    const block = touch.slice(0, touch.indexOf('}\n}'));
+    for (const size of ['-xs', '-sm', '', '-lg'])
+      expect(block).toContain(`--levuche-app-control${size}: 2.75rem;`);
+  });
+
+  it('sets no text smaller than 12 px', () => {
+    for (const m of app.matchAll(/--text-app-[a-z-]+:\s*([0-9.]+)rem;/g))
+      expect(Number(m[1])).toBeGreaterThanOrEqual(0.75);
+  });
+});

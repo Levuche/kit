@@ -17,6 +17,7 @@
     ".": "./src/index.ts",
     "./server": "./src/server/index.ts",
     "./theme.css": "./src/theme.css",
+    "./app.css": "./src/app.css",
     "./package.json": "./package.json"
   },
   "files": [
