@@ -48,7 +48,7 @@ TypeScript source (`exports`: `.`, `./server`, `./theme.css`). Releasing:
   `{ ok }` or `{ error }` (`not_configured`, `invalid_fields`,
   `captcha_failed`, `rate_limited`, …). Rate-limit before calling.
 
-`@levuche/kit/theme.css`: tokens v1.2 `--lv-*` light and dark, shadcn
+`@levuche/kit/theme.css`: tokens v2.0 `--lv-*` light and dark, shadcn
 names, Tailwind mappings, the one scale (look A: `text-display`, `-title`,
 `-lead`, `-body`, `-small`; older names are aliases), spacing in steps of 8,
 containers, radii 12 and 16, controls 44 px (48 on touch), and the focus
@@ -75,8 +75,24 @@ tailwind-merge lists, or `cn()` drops one of two classes. Values in
 helper in `test/`; `fees.test.ts` checks `feeSplit` against the golden
 fixture in `test/fee-split.fixture.ts`; `package.test.ts` checks every
 export path exists and the CHANGELOG has a section for the package version;
+`@levuche/kit/app.css` is the app redesign's compact scale, app only: every
+name carries `app-` (`text-app-body`, `h-app-control`, `rounded-app-md`,
+`max-w-app-content`), so levuche.com (which doesn't import it) and creator
+blocks (Tailwind's own `text-sm` and `--site-*`) never change. It must not
+set `--levuche-control*` or `--font-sans`; `theme.test.ts` checks that, and
+44 px controls on touch. A new preset there goes in `cn.ts` too.
+
 `theme.test.ts` checks light and dark have the same tokens and every token
-is mapped.
+is mapped, that the redesign's colour pairs pass contrast (4.5:1 text, 3:1
+borders and focus), and that the v1 names keep their v1 values.
+
+Tokens v2.0 (the app redesign): `--lv-canvas` is the page behind cards
+(v1's `surface`) and `--lv-surface` is cards and panels (white in light).
+The v1 names without a v2 twin (`bg`, `card`, `border`, `field-border`,
+`brand-2`, `success-bg`, `danger-border`, `shadow`) stay until every screen
+has moved (kit#39 drops them). New code uses the v2 names; the redesign
+builds on the `feature/redesign` branch, and apps can install it by commit
+until it is released.
 
 ## Releasing
 
