@@ -21,4 +21,15 @@ describe('cn', () => {
     expect(cn('rounded-card', 'rounded-tile')).toBe('rounded-tile');
     expect(cn('min-h-control', 'min-h-control-lg')).toBe('min-h-control-lg');
   });
+
+  it('knows the app presets', () => {
+    expect(cn('text-app-body', 'text-lv-text-2')).toBe(
+      'text-app-body text-lv-text-2'
+    );
+    expect(cn('text-app-body', 'text-app-small')).toBe('text-app-small');
+    expect(cn('h-app-control', 'h-app-control-sm')).toBe('h-app-control-sm');
+    expect(cn('rounded-app-md', 'rounded-app-lg')).toBe('rounded-app-lg');
+    expect(cn('max-w-app-form', 'max-w-app-content')).toBe('max-w-app-content');
+    expect(cn('shadow-app-xs', 'shadow-app-md')).toBe('shadow-app-md');
+  });
 });

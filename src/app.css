@@ -1,0 +1,142 @@
+/*
+ * @levuche/kit/app.css: the app redesign's compact scale (app.levuche.com
+ * only). Import it after theme.css in the app's global stylesheet:
+ *
+ *   @import 'tailwindcss';
+ *   @import '@levuche/kit/theme.css';
+ *   @import '@levuche/kit/app.css';
+ *
+ * Everything here has an app- name (text-app-body, h-app-control,
+ * rounded-app-md, shadow-app-md, max-w-app-content), so nothing that
+ * levuche.com or a creator's page uses changes: levuche.com doesn't import
+ * this file, and creator blocks keep --site-* and Tailwind's own sizes.
+ * Screens move to these names one by one; the older presets in theme.css
+ * stay until every screen has moved.
+ *
+ * Fonts: Inter for everything people read or click, Sora only for titles.
+ * Load both in the app as self-hosted woff2 (next/font/local) under the CSS
+ * variables --font-inter and --font-sora.
+ *
+ *   text-app-display      28/34 Sora 700  a headline once per screen at most
+ *   text-app-title        18/26 Sora 600  screen titles in the top bar, dialog titles
+ *   text-app-heading      15/22 600       card, panel, dialog and section titles
+ *   text-app-metric       24/30 600       key numbers (with tabular-nums)
+ *   text-app-body         14/20 (15 on touch)  running text, cells, menu items
+ *   text-app-body-strong  14/20 600
+ *   text-app-label        13/18 500       field labels, tabs
+ *   text-app-small        12/16           hints and captions; nothing is smaller
+ *
+ * Use font-app-display with text-app-display and text-app-title; every
+ * other preset is set in font-app (Inter).
+ */
+
+/* Controls: 32 by default, 28 in tables and filters, 24 for icon buttons in
+   rows, 40 for the main action in dialogs and empty states. On touch every
+   control is 44 (the hit area). Text grows to 15 px on touch. */
+:root {
+  --levuche-app-control-xs: 1.5rem;
+  --levuche-app-control-sm: 1.75rem;
+  --levuche-app-control: 2rem;
+  --levuche-app-control-lg: 2.5rem;
+  --levuche-app-body: 0.875rem;
+  --lv-duration-fast: 120ms;
+  --lv-duration-base: 180ms;
+  --lv-duration-slow: 240ms;
+  --lv-z-sticky: 10;
+  --lv-z-dropdown: 30;
+  --lv-z-sheet: 40;
+  --lv-z-dialog: 50;
+  --lv-z-toast: 60;
+  --lv-z-tooltip: 70;
+}
+@media (pointer: coarse) {
+  :root {
+    --levuche-app-control-xs: 2.75rem;
+    --levuche-app-control-sm: 2.75rem;
+    --levuche-app-control: 2.75rem;
+    --levuche-app-control-lg: 2.75rem;
+    --levuche-app-body: 0.9375rem;
+  }
+}
+
+/* Shadows only on things that float. */
+:root:not([data-lv]),
+[data-lv='light'] {
+  --lv-shadow-xs: 0 1px 2px rgba(20, 21, 74, 0.06);
+  --lv-shadow-md:
+    0 8px 24px rgba(20, 21, 74, 0.12), 0 2px 4px rgba(20, 21, 74, 0.06);
+  --lv-shadow-lg: 0 24px 64px rgba(20, 21, 74, 0.2);
+}
+[data-lv='dark'] {
+  --lv-shadow-xs: 0 1px 2px rgba(0, 0, 0, 0.4);
+  --lv-shadow-md: 0 8px 24px rgba(0, 0, 0, 0.5);
+  --lv-shadow-lg: 0 24px 64px rgba(0, 0, 0, 0.6);
+}
+
+@theme inline {
+  --font-app:
+    var(--font-inter), system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-app-display: var(--font-sora), 'Helvetica Neue', Arial, sans-serif;
+
+  --text-app-body: var(--levuche-app-body);
+  --text-app-body--line-height: 1.25rem;
+  --text-app-body-strong: var(--levuche-app-body);
+  --text-app-body-strong--line-height: 1.25rem;
+  --text-app-body-strong--font-weight: 600;
+
+  --spacing-app-control-xs: var(--levuche-app-control-xs);
+  --spacing-app-control-sm: var(--levuche-app-control-sm);
+  --spacing-app-control: var(--levuche-app-control);
+  --spacing-app-control-lg: var(--levuche-app-control-lg);
+
+  --shadow-app-xs: var(--lv-shadow-xs);
+  --shadow-app-md: var(--lv-shadow-md);
+  --shadow-app-lg: var(--lv-shadow-lg);
+}
+
+@theme {
+  --text-app-display: 1.75rem;
+  --text-app-display--line-height: 2.125rem;
+  --text-app-display--letter-spacing: -0.02em;
+  --text-app-display--font-weight: 700;
+  --text-app-title: 1.125rem;
+  --text-app-title--line-height: 1.625rem;
+  --text-app-title--letter-spacing: -0.01em;
+  --text-app-title--font-weight: 600;
+  --text-app-heading: 0.9375rem;
+  --text-app-heading--line-height: 1.375rem;
+  --text-app-heading--font-weight: 600;
+  --text-app-metric: 1.5rem;
+  --text-app-metric--line-height: 1.875rem;
+  --text-app-metric--letter-spacing: -0.01em;
+  --text-app-metric--font-weight: 600;
+  --text-app-label: 0.8125rem;
+  --text-app-label--line-height: 1.125rem;
+  --text-app-label--font-weight: 500;
+  --text-app-small: 0.75rem;
+  --text-app-small--line-height: 1rem;
+
+  /* Corners: 4 checkboxes, 6 small items and nav, 8 controls, 12 cards and
+     popovers, 16 dialogs and sheets (rounded-full for chips and avatars). */
+  --radius-app-xs: 4px;
+  --radius-app-sm: 6px;
+  --radius-app-md: 8px;
+  --radius-app-lg: 12px;
+  --radius-app-xl: 16px;
+
+  /* Layout: w-app-sidebar, w-app-rail, h-app-topbar, w-app-panel,
+     max-w-app-content, max-w-app-form. Spacing is Tailwind's 4 px grid. */
+  --spacing-app-sidebar: 232px;
+  --spacing-app-rail: 56px;
+  --spacing-app-topbar: 52px;
+  --spacing-app-panel: 320px;
+  --container-app-content: 1200px;
+  --container-app-form: 560px;
+
+  /* Motion: ease-app-out for anything entering or leaving, ease-app-in-out
+     for things that move across the screen, ease-app-drawer for sheets.
+     Durations are --lv-duration-fast/base/slow (duration-(--lv-duration-fast)). */
+  --ease-app-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-app-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+  --ease-app-drawer: cubic-bezier(0.32, 0.72, 0, 1);
+}

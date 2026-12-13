@@ -39,10 +39,18 @@ Rules for every change:
 
 ## What's in it
 
-- **`@levuche/kit/theme.css`**: design tokens v1.2 for light and dark
+- **`@levuche/kit/theme.css`**: design tokens v2.0 for light and dark
   (`data-lv="light"` or `"dark"` on `<html>`), mapped to shadcn/ui's names and
   to Tailwind, plus the size presets (`text-title`, `py-section`, `max-w-layout`,
   `rounded-card`, `min-h-control` and the rest).
+- **`@levuche/kit/app.css`**: the app redesign's compact scale, for
+  app.levuche.com only (import it after `theme.css`): Inter text presets
+  (`text-app-body`, `text-app-heading`, `text-app-metric`, ...) with Sora for
+  `text-app-title` and `text-app-display`, 32 px controls (`h-app-control`,
+  44 px on touch), corners `rounded-app-xs` to `-xl`, floating shadows
+  (`shadow-app-md`), the layout sizes (`w-app-sidebar`, `h-app-topbar`,
+  `max-w-app-content`) and motion (`ease-app-out`). Every name has `app-`
+  in it, so levuche.com and creator blocks don't change.
 - **`@levuche/kit`**: `cn()`, `formatPrice()`, `formatPercent()`, `brand`, and
   `buildbaseConfig()` for checked public Buildbase settings. Runs anywhere.
   Also the affiliate-link helpers (`withReferral()`, `forwardReferral()`),
