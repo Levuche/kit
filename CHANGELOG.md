@@ -6,6 +6,13 @@ tag, such as `github:Levuche/kit#v0.1.0`; how to release is in
 
 ## Unreleased
 
+## 0.5.0
+
+The app redesign's theme: tokens v2.0 colours and the app-only compact
+scale. levuche.com stays on 0.4.2 until its own move: bumping it to 0.5.0
+as it is would change its look (white `bg-lv-surface` cards in light, the
+new light `--lv-danger` and `--lv-on-accent`, and shadcn's `--muted`).
+
 - `@levuche/kit/app.css`, the app redesign's compact scale, for the app only
   (import it after `theme.css`): Inter text presets `text-app-display`,
   `-title` (both Sora), `-heading`, `-metric`, `-body` (14 px, 15 on touch),
