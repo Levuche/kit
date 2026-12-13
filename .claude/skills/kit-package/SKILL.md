@@ -84,15 +84,17 @@ set `--levuche-control*` or `--font-sans`; `theme.test.ts` checks that, and
 
 `theme.test.ts` checks light and dark have the same tokens and every token
 is mapped, that the redesign's colour pairs pass contrast (4.5:1 text, 3:1
-borders and focus), and that the v1 names keep their v1 values.
+borders and focus), that no v1 name is left and that shadcn's names map
+onto v2.0.
 
 Tokens v2.0 (the app redesign): `--lv-canvas` is the page behind cards
 (v1's `surface`) and `--lv-surface` is cards and panels (white in light).
 The v1 names without a v2 twin (`bg`, `card`, `border`, `field-border`,
-`brand-2`, `success-bg`, `danger-border`, `shadow`) stay until every screen
-has moved (kit#39 drops them). New code uses the v2 names; the redesign
-builds on the `feature/redesign` branch, and apps can install it by commit
-until it is released.
+`brand-2`, `success-bg`, `danger-border`, `shadow`) are gone (kit#39): use
+`canvas` or `surface`, `surface`, `line`, `line-strong`, `primary-hover`,
+`success-soft`, `danger/30` or `danger-soft`, and a shadow of the app's own.
+shadcn's `--background` is `--lv-canvas`, `--card` and `--popover`
+`--lv-surface`, `--border` `--lv-line` and `--input` `--lv-line-strong`.
 
 ## Releasing
 
