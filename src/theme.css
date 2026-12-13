@@ -62,15 +62,6 @@
   --lv-on-tooltip: #ffffff;
   --lv-tooltip-ok: #8fe0b0;
   --lv-tooltip-err: #ff9b9b;
-  /* v1 names, until every screen has moved (success-bg is success-soft) */
-  --lv-bg: #ffffff;
-  --lv-card: #ffffff;
-  --lv-border: #dde0f3;
-  --lv-field-border: #7b7da3;
-  --lv-brand-2: #33358f;
-  --lv-success-bg: #e3f5ea;
-  --lv-danger-border: #f3d3d3;
-  --lv-shadow: 0 20px 50px rgba(20, 21, 74, 0.16);
   color-scheme: light;
 }
 [data-lv='dark'] {
@@ -113,15 +104,6 @@
   --lv-on-tooltip: #14154a;
   --lv-tooltip-ok: #1c6b3a;
   --lv-tooltip-err: #b42318;
-  /* v1 names, until every screen has moved (success-bg is success-soft) */
-  --lv-bg: #0d0e26;
-  --lv-card: #181a42;
-  --lv-border: #2c2e63;
-  --lv-field-border: #6a6ca8;
-  --lv-brand-2: #33358f;
-  --lv-success-bg: #0f3320;
-  --lv-danger-border: #5a2626;
-  --lv-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
   color-scheme: dark;
 }
 
@@ -134,11 +116,11 @@
  */
 :root,
 [data-lv] {
-  --background: var(--lv-bg);
+  --background: var(--lv-canvas);
   --foreground: var(--lv-text);
-  --card: var(--lv-card);
+  --card: var(--lv-surface);
   --card-foreground: var(--lv-text);
-  --popover: var(--lv-card);
+  --popover: var(--lv-surface);
   --popover-foreground: var(--lv-text);
   --primary: var(--lv-primary);
   --primary-foreground: var(--lv-on-primary);
@@ -149,8 +131,8 @@
   --accent: var(--lv-surface-2);
   --accent-foreground: var(--lv-text);
   --destructive: var(--lv-danger);
-  --border: var(--lv-border);
-  --input: var(--lv-field-border);
+  --border: var(--lv-line);
+  --input: var(--lv-line-strong);
   --ring: var(--lv-focus);
 }
 
@@ -215,14 +197,6 @@
   --color-lv-on-tooltip: var(--lv-on-tooltip);
   --color-lv-tooltip-ok: var(--lv-tooltip-ok);
   --color-lv-tooltip-err: var(--lv-tooltip-err);
-  --color-lv-bg: var(--lv-bg);
-  --color-lv-card: var(--lv-card);
-  --color-lv-border: var(--lv-border);
-  --color-lv-field-border: var(--lv-field-border);
-  --color-lv-brand-2: var(--lv-brand-2);
-  --color-lv-success-bg: var(--lv-success-bg);
-  --color-lv-danger-border: var(--lv-danger-border);
-  --shadow-lv: var(--lv-shadow);
   /* About 68 characters a line, for legal text. */
   --container-measure: 68ch;
 }
