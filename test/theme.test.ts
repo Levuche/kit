@@ -85,7 +85,6 @@ describe('theme.css', () => {
 
   it('maps every token for Tailwind', () => {
     for (const name of tokens("[data-lv='light'] {")) {
-      if (name === '--lv-shadow') continue;
       expect(css).toContain(`--color-${name.slice(2)}: var(${name});`);
     }
   });
@@ -107,19 +106,29 @@ describe('theme.css', () => {
     }
   );
 
-  it('keeps the v1 names with their v1 values until every screen has moved', () => {
-    const light = values(modes.light);
-    const dark = values(modes.dark);
-    expect(light.get('--lv-bg')).toBe('#ffffff');
-    expect(light.get('--lv-card')).toBe('#ffffff');
-    expect(light.get('--lv-border')).toBe('#dde0f3');
-    expect(dark.get('--lv-card')).toBe('#181a42');
-    expect(dark.get('--lv-field-border')).toBe('#6a6ca8');
-    // success-bg is success-soft under its v1 name
-    expect(light.get('--lv-success-bg')).toBe(light.get('--lv-success-soft'));
-    expect(dark.get('--lv-success-bg')).toBe(dark.get('--lv-success-soft'));
-    // canvas is v1's surface in light
-    expect(light.get('--lv-canvas')).toBe('#f6f7fd');
+  it('has no v1 names left, and maps shadcn onto v2.0', () => {
+    for (const v1 of [
+      'bg',
+      'card',
+      'border',
+      'field-border',
+      'brand-2',
+      'success-bg',
+      'danger-border',
+      'shadow',
+    ]) {
+      expect(css).not.toContain(`--lv-${v1}:`);
+      expect(css).not.toContain(`--color-lv-${v1}:`);
+    }
+    expect(css).not.toContain('--shadow-lv:');
+    expect(css).toContain('--background: var(--lv-canvas);');
+    expect(css).toContain('--card: var(--lv-surface);');
+    expect(css).toContain('--popover: var(--lv-surface);');
+    expect(css).toContain('--border: var(--lv-line);');
+    expect(css).toContain('--input: var(--lv-line-strong);');
+    // canvas is the page, surface the cards on it
+    expect(values(modes.light).get('--lv-canvas')).toBe('#f6f7fd');
+    expect(values(modes.light).get('--lv-surface')).toBe('#ffffff');
   });
 
   it('does not import Tailwind itself', () => {

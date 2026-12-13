@@ -6,6 +6,17 @@ tag, such as `github:Levuche/kit#v0.1.0`; how to release is in
 
 ## Unreleased
 
+- Breaking: the v1 colour names without a v2.0 twin are gone (kit#39):
+  `--lv-bg`, `--lv-card`, `--lv-border`, `--lv-field-border`,
+  `--lv-brand-2`, `--lv-success-bg`, `--lv-danger-border` and `--lv-shadow`,
+  with their `lv-*` classes and `shadow-lv`. Use `canvas` or `surface`,
+  `surface`, `line`, `line-strong`, `primary-hover`, `success-soft` and
+  `danger/30`.
+- shadcn's names now follow v2.0: `--background` is `--lv-canvas`, `--card`
+  and `--popover` are `--lv-surface`, `--border` is `--lv-line` and `--input`
+  is `--lv-line-strong`. In light mode, shadcn cards turn white on the
+  tinted page.
+
 ## 0.5.0
 
 The app redesign's theme: tokens v2.0 colours and the app-only compact
