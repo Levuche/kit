@@ -6,6 +6,12 @@ tag, such as `github:Levuche/kit#v0.1.0`; how to release is in
 
 ## Unreleased
 
+- `SESSION_MAX_AGE` is now 180 days, up from 30, so the shared session
+  cookie lasts as long as Buildbase's longest session. A visitor who ticked
+  "Remember me" (90 days) was asked to sign in again after 30 days, when
+  the cookie ran out. Buildbase still ends the session itself, and the
+  sites show signed out once it has.
+
 ## 0.6.0
 
 Drops the v1 colour names now that the app and levuche.com use tokens
