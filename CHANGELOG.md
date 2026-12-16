@@ -6,6 +6,8 @@ tag, such as `github:Levuche/kit#v0.1.0`; how to release is in
 
 ## Unreleased
 
+- The licence is now the PolyForm Noncommercial License 1.0.0 (`LICENSE.md`, `NOTICE`): free for noncommercial use; any commercial use needs a commercial licence from Jagodana LLC. It replaces the view-only licence.
+
 ## 0.6.1
 
 Keeps a remembered sign-in for as long as Buildbase does.
