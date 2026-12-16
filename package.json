@@ -3,7 +3,7 @@
   "version": "0.6.1",
   "private": true,
   "description": "What the Levuche website, app and admin screens share: the product theme, components and helpers.",
-  "license": "UNLICENSED",
+  "license": "SEE LICENSE IN LICENSE.md",
   "repository": {
     "type": "git",
     "url": "git+https://github.com/Levuche/kit.git"
@@ -24,7 +24,8 @@
     "src",
     "README.md",
     "CHANGELOG.md",
-    "LICENSE",
+    "LICENSE.md",
+    "NOTICE",
     "TRADEMARKS.md",
     "THIRD_PARTY_NOTICES.md"
   ],
