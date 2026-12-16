@@ -44,7 +44,7 @@ describe('sharedCookieDomain', () => {
 });
 
 describe('sessionCookieOptions', () => {
-  it('sets a 30-day, http-only cookie on levuche.com', () => {
+  it('sets a 180-day, http-only cookie on levuche.com', () => {
     expect(sessionCookieOptions(url('https://app.levuche.com/x'))).toEqual({
       httpOnly: true,
       secure: true,
@@ -53,7 +53,9 @@ describe('sessionCookieOptions', () => {
       maxAge: SESSION_MAX_AGE,
       domain: 'levuche.com',
     });
-    expect(SESSION_MAX_AGE).toBe(60 * 60 * 24 * 30);
+    // As long as Buildbase's longest session, so a remembered sign-in
+    // (90 days) is never cut short by the cookie.
+    expect(SESSION_MAX_AGE).toBe(60 * 60 * 24 * 180);
   });
 
   it('leaves the domain out elsewhere and follows the protocol', () => {

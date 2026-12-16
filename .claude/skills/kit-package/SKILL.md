@@ -42,6 +42,9 @@ TypeScript source (`exports`: `.`, `./server`, `./theme.css`). Releasing:
 - Session: `sessionCookieName(env)`, `SHARED_COOKIE_DOMAIN`,
   `sharedCookieDomain(hostname)`, `sessionCookieOptions(url)` (Secure
   follows the request protocol), `expireHostOnlySessionCookie(name, url)`.
+  `SESSION_MAX_AGE` is 180 days, Buildbase's longest session: the cookie
+  only holds the id and Buildbase ends the session (30 days, 90 with
+  "Remember me"). A 30-day cookie cut remembered sign-ins short.
   Both apps must use these (see `levuche-sign-in-billing`).
 - Forms: `forwardForm(request, { formId, fields, … })`: refuses cross-site
   posts, honeypot `company`, trims and validates, passes captcha; answers
