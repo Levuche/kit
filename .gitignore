@@ -6,3 +6,9 @@ coverage/
 # Real keys never go in the repo.
 .env*
 !.env.example
+
+# Shared skills copied from Levuche/design by .claude/shared-skills.mjs
+# (design#100). This repo's own skills start with "kit-" and are kept.
+/.claude/skills/*
+!/.claude/skills/kit-*/
+/.claude/.design-cache/
