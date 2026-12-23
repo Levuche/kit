@@ -1,0 +1,39 @@
+name: Trial deploy
+on: { push: { branches: [ci/trial-old-runs] } }
+permissions: { contents: read }
+jobs:
+  ci:
+    name: CI
+    if: ${{ !(github.event_name == 'workflow_dispatch') }}
+    uses: ./.github/workflows/trial-tests.yml
+  branch-ci:
+    if: github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-24.04
+    outputs: { sha: x }
+    steps: [{ run: 'true' }]
+  deploy-dev:
+    name: Deploy (two needs, explicit)
+    needs: [ci, branch-ci]
+    if: ${{ !cancelled() && github.ref == 'refs/heads/ci/trial-old-runs' && (needs.ci.result == 'success' || needs.branch-ci.result == 'success') }}
+    runs-on: ubuntu-24.04
+    concurrency: { group: trial-deploy, cancel-in-progress: false }
+    steps:
+      - run: echo "sha=${{ needs.branch-ci.outputs.sha || github.sha }}"; sleep 100
+  deploy-plain:
+    name: Deploy (plain needs)
+    needs: ci
+    if: github.ref == 'refs/heads/ci/trial-old-runs'
+    runs-on: ubuntu-24.04
+    steps: [{ run: 'true' }]
+  after:
+    name: After the deploy
+    needs: deploy-dev
+    if: ${{ !cancelled() && needs.deploy-dev.result == 'success' }}
+    runs-on: ubuntu-24.04
+    steps: [{ run: 'true' }]
+  after-plain:
+    name: After the deploy (plain needs)
+    needs: deploy-dev
+    if: github.ref == 'refs/heads/ci/trial-old-runs'
+    runs-on: ubuntu-24.04
+    steps: [{ run: 'true' }]

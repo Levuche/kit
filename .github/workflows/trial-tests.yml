@@ -1,0 +1,21 @@
+name: Trial tests
+on: { workflow_call: }
+permissions: { contents: read }
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  skipped:
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-24.04
+    steps: [{ run: 'true' }]
+  slow:
+    runs-on: ubuntu-24.04
+    steps:
+      - run: echo "$GITHUB_REF $GITHUB_EVENT_NAME $GITHUB_WORKFLOW"; sleep 45
+  gate:
+    name: Check and test
+    needs: [skipped, slow]
+    if: ${{ !cancelled() }}
+    runs-on: ubuntu-24.04
+    steps: [{ run: '[ "${{ needs.slow.result }}" = success ]' }]
